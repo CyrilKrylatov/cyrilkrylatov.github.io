@@ -169,7 +169,7 @@
 	<body>
 		<header>
 			<h1>Cyril Krylatov, développeur front-end senior</h1>
-			<p>Référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.</p>
+			<p>Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.</p>
 		</header>
 		<main>
             <section>
@@ -179,6 +179,7 @@
                     <li>HTML sémantique</li>
                     <li>CSS moderne : approche design tokens, defensive CSS, custom properties, container queries…</li>
                     <li>Vanilla JavaScript, Stimulus</li>
+					<li>Symfony UX</li>
                     <li>Bootstrap 5 en profondeur</li>
                 </ul>
 
@@ -186,6 +187,7 @@
                 <ul>
                     <li>Recettage systématique avant mise en production</li>
                     <li>Code review du JS écrit par les développeurs back</li>
+					<li>Intégration pixel perfect vis-à-vis du fichier Figma</li>
                 </ul>
             </section>
 
@@ -210,20 +212,20 @@
                     <li>Design system bâti sur Bootstrap 5 : thème Sass unifié (couleurs, typographie, spacing, breakpoints)</li>
                     <li>Tokens exposés en <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">custom properties CSS</a> pour la variation runtime</li>
                     <li>Conventions de nommage, composants standardisés à partir des primitives Bootstrap</li>
-                    <li>Rédaction et maintenance de la doc interne, référence pour toute l’équipe</li>
+                    <li>Rédaction et maintenance de la documentation interne, référence pour toute l’équipe</li>
                 </ul>
 
                 <h4>Industrialisation du framework CSS</h4>
                 <ul>
-                    <li>Rationalisation de l’arbre d’imports Bootstrap (retrait des modules inutilisés)</li>
-                    <li>Consolidation des feuilles Sass, découpage par entrées Webpack</li>
-                    <li>Résultat : un CSS léger, prévisible, sans redondance ni styles ad hoc</li>
+                    <li>Rationalisation de l’arbre d’imports Bootstrap</li>
+                    <li>Découpage par entrées RsBuild via Symfon Reprise</li>
+                    <li>Résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page</li>
                 </ul>
 
                 <h4>Sortie progressive de jQuery vers Vanilla JS et Stimulus</h4>
                 <ul>
                     <li>Problème : grâce à l’ES6, <a href="https://youmightnotneedjquery.com/">jQuery devenait vraiment superflu</a></li>
-                    <li>Refactoring continu du legacy JavaScript : suppression des dépendances superflues</li>
+                    <li>Refactoring continu du legacy JavaScript</li>
                     <li>Réécriture en Vanilla JS puis re-structuration via des controllers Stimulus</li>
                     <li>Résultat : moins de dépendances, code plus lisible, meilleur parsing, découplage HTML/JS</li>
                 </ul>
@@ -231,10 +233,10 @@
                 <h4>Trois refontes complètes de l’identité visuelle</h4>
                 <ul>
                     <li>Migration du CSS et du HTML à chaque changement d’identité, sans gel du produit</li>
-                    <li>Chaque refonte consolide le socle : des styles ad hoc au thème Sass structuré, puis au design system actuel</li>
+                    <li>À chaque changement d’identité correspond ses propres composants et ses propres styles à mettre à jour sans friction</li>
                 </ul>
 
-                <h4>Performance et accessibilité, mesurées et non négociables</h4>
+                <h4>Performance et accessibilité mesurées au fil de l’eau</h4>
                 <ul>
                     <li>Suivi des <a href="https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr">Core Web Vitals</a> sur les pages critiques : repaints/reflows, CLS, INP, préchargement raisonné</li>
                     <li>Accessibilité : HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés</li>
@@ -252,10 +254,8 @@
 					Janvier 2017 - août 2019 / UI developer @ <a href="https://betaseries.com/">BetaSeries</a>
 				</h3>
 				<ul>
-					<li>apprentissage de React, côté UI ᕕ( ᐛ )ᕗ,</li>
-					<li>refacto de composants Vanilla avec React (liste de films, agenda, épisodes à voir…)&nbsp;,</li>
-					<li>utilisation du <a target="_blank" href="https://github.com/gonetcats/betaseries-api-redux-sdk/">SDK utilisant Redux</a> développé pour l’occasion,</li>
-					<li>mise en place de CSS Grid à la place de la grille de Bootstrap.</li>
+					<li>refacto de composants Vanilla/jQuery avec React (liste de films, agenda, épisodes à voir…),</li>
+					<li>Suppression de toute la codebase écrite avec Less depuis la création du site en CSS à plat via BEM</li>
 				</ul>
 
 				<h3>
@@ -263,14 +263,13 @@
 				</h3>
 				<h4><a href="https://5euros.com">5euros.com</a> :</h4>
 				<ul>
-					<li>intégration complète (HTML, CSS, Vanilla, parfois jQuery) de la nouvelle version du site avec Bootstrap et CSS Grid&nbsp;;</li>
+					<li>intégration complète (HTML, CSS, Vanilla, parfois jQuery) de la nouvelle version du site avec Bootstrap 4</li>
 					<li>mise en place d’une stratégie SEO avec une agence dédiée,</li>
 					<li>optimisations du front (lazy loading, mise en place de SVG, analyse de la timeline de Chrome…)&nbsp;;</li>
 					<li>tests sur l’UI,</li>
 					<li>création de la version mobile,</li>
 					<li>participation dans les choix d’UX,</li>
 					<li>intégration d’e-mail responsives,</li>
-					<li>mise en place de CSS Grid à la place de la grille de Bootstrap,</li>
 				</ul>
 				<h4><a href="https://betaseries.com">BetaSeries</a> :</h4>
 				<ul>
