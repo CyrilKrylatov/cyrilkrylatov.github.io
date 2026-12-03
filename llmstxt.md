@@ -1,6 +1,6 @@
 # Cyril Krylatov, développeur front-end senior
 
-Référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.
+Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.
 
 ## Stack et méthodes
 
@@ -9,12 +9,14 @@ Référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une 
 - HTML sémantique
 - CSS moderne : approche design tokens, defensive CSS, custom properties, container queries…
 - Vanilla JavaScript, Stimulus
+- Symfony UX
 - Bootstrap 5 en profondeur
 
 ### Qualité et process
 
 - Recettage systématique avant mise en production
 - Code review du JS écrit par les développeurs back
+- Intégration pixel perfect vis-à-vis du fichier Figma
 
 ## Où et depuis quand je le fais
 
@@ -33,27 +35,27 @@ Référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une 
 - Design system bâti sur Bootstrap 5 : thème Sass unifié (couleurs, typographie, spacing, breakpoints)
 - Tokens exposés en [custom properties CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) pour la variation runtime
 - Conventions de nommage, composants standardisés à partir des primitives Bootstrap
-- Rédaction et maintenance de la doc interne, référence pour toute l'équipe
+- Rédaction et maintenance de la documentation interne, référence pour toute l'équipe
 
 #### Industrialisation du framework CSS
 
-- Rationalisation de l'arbre d'imports Bootstrap (retrait des modules inutilisés)
-- Consolidation des feuilles Sass, découpage par entrées Webpack
-- Résultat : un CSS léger, prévisible, sans redondance ni styles ad hoc
+- Rationalisation de l'arbre d'imports Bootstrap
+- Découpage par entrées RsBuild via Symfon Reprise
+- Résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page
 
 #### Sortie progressive de jQuery vers Vanilla JS et Stimulus
 
 - Problème : grâce à l'ES6, [jQuery devenait vraiment superflu](https://youmightnotneedjquery.com/)
-- Refactoring continu du legacy JavaScript : suppression des dépendances superflues
+- Refactoring continu du legacy JavaScript
 - Réécriture en Vanilla JS puis re-structuration via des controllers Stimulus
 - Résultat : moins de dépendances, code plus lisible, meilleur parsing, découplage HTML/JS
 
 #### Trois refontes complètes de l'identité visuelle
 
 - Migration du CSS et du HTML à chaque changement d'identité, sans gel du produit
-- Chaque refonte consolide le socle : des styles ad hoc au thème Sass structuré, puis au design system actuel
+- À chaque changement d’identité correspond ses propres composants et ses propres styles à mettre à jour sans friction
 
-#### Performance et accessibilité, mesurées et non négociables
+#### Performance et accessibilité mesurées au fil de l’eau
 
 - Suivi des [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr) sur les pages critiques : repaints/reflows, CLS, INP, préchargement raisonné
 - Accessibilité : HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés
@@ -67,23 +69,20 @@ Référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une 
 
 ### Janvier 2017 - août 2019 / UI developer @ [BetaSeries](https://betaseries.com/)
 
-- apprentissage de React, côté UI ᕕ( ᐛ )ᕗ,
-- refacto de composants Vanilla avec React (liste de films, agenda, épisodes à voir…),
-- utilisation du [SDK utilisant Redux](https://github.com/gonetcats/betaseries-api-redux-sdk/) développé pour l'occasion,
-- mise en place de CSS Grid à la place de la grille de Bootstrap.
+- Refacto de composants Vanilla/jQuery avec React (liste de films, agenda, épisodes à voir…),
+- Suppression de toute la codebase écrite avec Less depuis la création du site en CSS à plat via BEM
 
 ### Septembre 2014 - Janvier 2017 / UI developer et cuisinier de l'humour @ Ouiche Lorraine
 
 #### [5euros.com](https://5euros.com) :
 
-- intégration complète (HTML, CSS, Vanilla, parfois jQuery) de la nouvelle version du site avec Bootstrap et CSS Grid ;
+- intégration complète (HTML, CSS, Vanilla, parfois jQuery) de la nouvelle version du site avec Bootstrap 4 ;
 - mise en place d'une stratégie SEO avec une agence dédiée,
 - optimisations du front (lazy loading, mise en place de SVG, analyse de la timeline de Chrome…) ;
 - tests sur l'UI,
 - création de la version mobile,
 - participation dans les choix d'UX,
 - intégration d'e-mail responsives,
-- mise en place de CSS Grid à la place de la grille de Bootstrap.
 
 #### [BetaSeries](https://betaseries.com) :
 
