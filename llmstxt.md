@@ -14,45 +14,48 @@ Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expé
 
 ### Qualité et process
 
-- Recettage systématique avant mise en production
-- Code review du JS écrit par les développeurs back
-- Intégration pixel perfect vis-à-vis du fichier Figma
+- recettage systématique avant mise en production
+- code review du JS écrit par les développeurs back
+- intégration pixel perfect vis-à-vis du fichier Figma
+- amélioration constante de l'accessibilité
+- amélioration des Web Core Vitals
 
 ## Où et depuis quand je le fais
 
-### Août 2019 - maintenant / Développeur front-end, référent front @ [ComeUp](https://comeup.com/) (ex [5euros.com](https://5euros.com/))
+### Janvier 2017 - maintenant / Développeur front-end, référent front @ [ComeUp](https://comeup.com/) (ex [5euros.com](https://5euros.com/))
 
-#### Référent front-end : 7 ans chez ComeUp, 12 ans sur le produit
+#### Référent front-end
 
-- Marketplace de services ; pilotage du codebase front sur la durée
-- Refactoring par cycles et changements structurels sans interrompre le delivery
-- Seul intervenant sur le HTML et le CSS, mise en place de d’architecture JavaScript
-- Code review du JS écrit par les développeurs back avant merge
-- [Retour d'expérience détaillé sur mon blog](https://blog.cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/)
+- pilotage du codebase front sur la durée,
+- refactoring par cycles et changements structurels sans interrompre le delivery,
+- seul intervenant sur le HTML et le CSS, mise en place de d’architecture JavaScript,
+- code review du JS écrit par les développeurs back avant merge,
+- mise en place de nombreux composants et nouvelles pages,
+- [retour d’expérience détaillé sur mon blog](https://blog.cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/).
 
 #### Design System interne — conception, implémentation, documentation
 
-- Design system bâti sur Bootstrap 5 : thème Sass unifié (couleurs, typographie, spacing, breakpoints)
-- Tokens exposés en [custom properties CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) pour la variation runtime
-- Conventions de nommage, composants standardisés à partir des primitives Bootstrap
-- Rédaction et maintenance de la documentation interne, référence pour toute l'équipe
+- design system bâti sur Bootstrap 5 : thème Sass unifié (couleurs, typographie, spacing, breakpoints) ;
+- tokens exposés en [custom properties CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) pour la variation runtime,
+- conventions de nommage, composants standardisés à partir des primitives Bootstrap ;
+- rédaction et maintenance de la documentation interne, référence pour toute l’équipe.
 
 #### Industrialisation du framework CSS
 
-- Rationalisation de l'arbre d'imports Bootstrap
-- Découpage par entrées RsBuild via Symfon Reprise
-- Résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page
+- Rationalisation de l’arbre d’imports Bootstrap
+- mise en place de différents tooling front : d'abord Grunt, puis Webpack Encore, puis Symfony Reprise
+- résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page
 
 #### Sortie progressive de jQuery vers Vanilla JS et Stimulus
 
-- Problème : grâce à l'ES6, [jQuery devenait vraiment superflu](https://youmightnotneedjquery.com/)
+- Problème : grâce à l’ES6, [jQuery devenait vraiment superflu](https://youmightnotneedjquery.com/)
 - Refactoring continu du legacy JavaScript
 - Réécriture en Vanilla JS puis re-structuration via des controllers Stimulus
 - Résultat : moins de dépendances, code plus lisible, meilleur parsing, découplage HTML/JS
 
-#### Trois refontes complètes de l'identité visuelle
+#### Trois refontes complètes de l’identité visuelle
 
-- Migration du CSS et du HTML à chaque changement d'identité, sans gel du produit
+- Migration du CSS et du HTML à chaque changement d’identité, sans gel du produit
 - À chaque changement d’identité correspond ses propres composants et ses propres styles à mettre à jour sans friction
 
 #### Performance et accessibilité mesurées au fil de l’eau
@@ -67,29 +70,13 @@ Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expé
 - Responsive par défaut
 - [Defensive CSS](https://defensivecss.dev/) pour absorber les contenus utilisateurs imprévus
 
-### Janvier 2017 - août 2019 / UI developer @ [BetaSeries](https://betaseries.com/)
+### Septembre 2014 - Janvier 2017 / Lead front-end developer @ [BetaSeries](https://betaseries.com)
 
-- Refacto de composants Vanilla/jQuery avec React (liste de films, agenda, épisodes à voir…),
-- Suppression de toute la codebase écrite avec Less depuis la création du site en CSS à plat via BEM
-
-### Septembre 2014 - Janvier 2017 / UI developer et cuisinier de l'humour @ Ouiche Lorraine
-
-#### [5euros.com](https://5euros.com) :
-
-- intégration complète (HTML, CSS, Vanilla, parfois jQuery) de la nouvelle version du site avec Bootstrap 4 ;
-- mise en place d'une stratégie SEO avec une agence dédiée,
-- optimisations du front (lazy loading, mise en place de SVG, analyse de la timeline de Chrome…) ;
-- tests sur l'UI,
+- mise à plat en CSS (méthodologie BEM) d’une très grosse codebase en Less,
+- montées de versions de Bootstrap
+- refacto de composants jQuery en Vanilla puis avec React (liste de films, agenda, épisodes à voir…),
 - création de la version mobile,
-- participation dans les choix d'UX,
-- intégration d'e-mail responsives,
-
-#### [BetaSeries](https://betaseries.com) :
-
-- mise à plat en CSS d'une très grosse codebase en Less,
-- refacto des différents modules du site avec utilisation poussée de Flexbox,
-- création de la version mobile,
-- création d'un mode nuit avec notamment la mise en place des variables CSS,
+- création d’un mode nuit avec notamment la mise en place des variables CSS,
 - refacto du code legacy dans des templates Twig en modules réutilisables,
 - TMA venue des utilisateurs.
 
@@ -97,26 +84,26 @@ Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expé
 
 - premiers pas dans BEM et SMACSS,
 - apprentissage de jQuery, mootools et Vanilla ;
-- apprentissage de l'intégration dans Magento et WordPress,
+- apprentissage de l’intégration dans Magento et WordPress,
 - création de starter-kit pour Magento,
 - refacto de codes legacies.
 
-### Juin 2011 - octobre 2011 / développeur Web junior @ Quatre Vents
+### Juin 2011 - octobre 2011 / développeur Web junior @ Quatre Vents :
 
 - intégration de newsletters B2B faites par des graphistes print (oui),
-- création de sites évènementiels (support IE6 / 7, j'ai connu) ;
+- création de sites évènementiels (support IE6 / 7, j’ai connu) ;
 - mises à jour HTML5 / jQuery du site du groupe,
-- mise en place d'une coordination des pôles graphistes / dev pour voir ce qui est techniquement possible ou non de faire,
+- mise en place d’une coordination des pôles graphistes / dev pour voir ce qui est techniquement possible ou non de faire,
 - différentes bannières flash.
+
+---
 
 ## Et sinon ?
 
-J'aime bien [écrire sur mon blog](http://blog.cyrilou.me/), la [photographie](http://instagram.com/IAmNotCyril) et Lénou, mon chat.
+J’aime bien [écrire sur mon blog](http://blog.cyrilou.me/), la [photographie](http://instagram.com/IAmNotCyril) et Lénou, mon chat.
 
 Niveau [équivalent C1](https://www.service-public.gouv.fr/particuliers/vosdroits/F34739) en anglais.
 
 ## Envie de me contacter ?
 
-- [cv@cyrilou.me](mailto:cv@cyrilou.me)
-- [blog](https://blog.cyrilou.me/)
-- [GitHub](https://github.com/CyrilKrylatov)
+[cv@cyrilou.me](mailto:cv@cyrilou.me) — [blog](https://blog.cyrilou.me/) — [GitHub](https://github.com/CyrilKrylatov)
