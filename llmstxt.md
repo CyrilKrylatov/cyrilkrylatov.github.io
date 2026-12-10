@@ -1,6 +1,6 @@
 # Cyril Krylatov, développeur front-end senior
 
-Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.
+Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.
 
 ## Stack et méthodes
 
@@ -20,7 +20,7 @@ Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expé
 - amélioration constante de l'accessibilité
 - amélioration des Web Core Vitals
 
-## Où et depuis quand je le fais
+## Expérience professionnelle
 
 ### Janvier 2017 - maintenant / Développeur front-end, référent front @ [ComeUp](https://comeup.com/) (ex [5euros.com](https://5euros.com/))
 
@@ -83,17 +83,17 @@ Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expé
 ### Octobre 2011 - Août 2014 / intégrateur (Magento, WordPress, intégrations en dur) @ [Colorz](http://colorz.fr)
 
 - premiers pas dans BEM et SMACSS,
-- apprentissage de jQuery, mootools et Vanilla ;
-- apprentissage de l’intégration dans Magento et WordPress,
+- jQuery, mootools et Vanilla&#8239;;
+- intégration dans Magento et WordPress,
 - création de starter-kit pour Magento,
-- refacto de codes legacies.
+- refacto de codes legacies..
 
 ### Juin 2011 - octobre 2011 / développeur Web junior @ Quatre Vents :
 
-- intégration de newsletters B2B faites par des graphistes print (oui),
-- création de sites évènementiels (support IE6 / 7, j’ai connu) ;
+- intégration de newsletters B2B pour des clients exigeants,
+- création de sites évènementiels (support IE6 / 7, j’ai connu)&#8239;;
 - mises à jour HTML5 / jQuery du site du groupe,
-- mise en place d’une coordination des pôles graphistes / dev pour voir ce qui est techniquement possible ou non de faire,
+- mise en place d’une coordination des pôles des graphistes et développeurs pour voir ce qui est possible ou non de faire,
 - différentes bannières flash.
 
 ---

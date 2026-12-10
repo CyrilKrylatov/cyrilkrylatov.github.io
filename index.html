@@ -1,307 +1,617 @@
 <!DOCTYPE html>
 <html lang="fr">
 	<head>
-		<meta charset="utf-8" />
-		<title>Cyril Krylatov — Développeur front-end senior, référent HTML/CSS/JS</title>
+		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="CV de Cyril Krylatov, développeur front-end senior, référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité." />
-        <meta name="theme-color" content="#4578BC">
-        <link rel="alternate" type="text/markdown" title="LLM-friendly version" href="/llmstxt.md" />
+		<title>Cyril Krylatov — Développeur front-end senior, référent HTML/CSS/JS</title>
+		<link rel="icon" href="/favicon.ico" sizes="32x32">
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<link rel="manifest" href="/site.webmanifest">
+		<meta name="description" content="CV de Cyril Krylatov, développeur front-end senior, référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.">
+		<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#1b1f24" media="(prefers-color-scheme: dark)">
+		<link rel="alternate" type="text/markdown" title="LLM-friendly version" href="/llmstxt.md">
+		<link rel="canonical" href="https://cyrilou.me/">
+
+		<meta property="og:type" content="profile">
+		<meta property="og:site_name" content="cyrilou.me">
+		<meta property="og:locale" content="fr_FR">
+		<meta property="og:url" content="https://cyrilou.me/">
+		<meta property="og:title" content="Cyril Krylatov — Développeur front-end senior">
+		<meta property="og:description" content="Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.">
+		<meta property="og:image" content="https://cyrilou.me/og-image.png">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Logo c. de Cyril Krylatov, développeur front-end senior, référent HTML/CSS/JS, a11y et Web Vitals. cyrilou.me">
+		<meta property="profile:first_name" content="Cyril">
+		<meta property="profile:last_name" content="Krylatov">
+
+		<meta name="twitter:card" content="summary_large_image">
 		<style>
-			/* Quick reset */
+			/* ----------------------------------------------------------
+			   Variables
+			---------------------------------------------------------- */
 
-			a {
-			    text-decoration: none;
-			}
+			:root {
+				color-scheme: light dark;
 
-			/* Common elements
-			-------------------------- */
+				--bg: light-dark(#fff, #121212);
+				--surface: light-dark(#f4f7fb, #1b1f24);
+				--text: light-dark(#1c1f23, #e6e6e6);
+				--muted: light-dark(#595959, #ababab);
+				--line: light-dark(#dde3ea, #2e343b);
+				--accent: light-dark(#336699, #8fb5e0);
+				--accent-hover: light-dark(#1d3d5c, #b5cfec);
+				--accent-soft: light-dark(#e3ecf6, #22303f);
+				--control: light-dark(#7f8e9f, #606d7b); /* bordure des boutons : ≥ 3:1 (RGAA 3.3) */
 
-			html {
-			    min-height: 100vh;
-			    background: #fff;
-			}
+				--font: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, Adwaita Sans, Cantarell, Ubuntu, roboto, noto, helvetica, arial, sans-serif;
+				--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
 
-			body {
-			    min-height: 100%;
-			    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
-			    line-height: 1.8125rem;
-			    color: #212121;
-			    background-color: #fff;
-			    -webkit-text-size-adjust: none;
-			    -webkit-font-smoothing: antialiased;
+				/* Marge latérale : 1.25rem sur mobile, contenu centré à 45rem au-delà */
+				--gutter: max(1.25rem, (100% - 45rem) / 2);
 			}
 
 			/* ----------------------------------------------------------
-			  Selection style
+			   Base
 			---------------------------------------------------------- */
 
-			::-moz-selection {
-			    color: #000;
-			    background: rgba(51,102,153,.3);
+			html {
+				-webkit-text-size-adjust: 100%;
+				text-size-adjust: 100%;
+			}
+
+			/* Défilement doux vers les ancres, sauf si l'utilisateur réduit les animations */
+			@media (prefers-reduced-motion: no-preference) {
+				html {
+					scroll-behavior: smooth;
+				}
+			}
+
+			body {
+				margin: 0;
+				font: 400 1.0625rem/1.6 var(--font);
+				color: var(--text);
+				background: var(--bg);
+				overflow-wrap: break-word;
+				-webkit-font-smoothing: antialiased;
 			}
 
 			::selection {
-			    color: #000;
-			    background: rgba(51,102,153,.3);
+				color: var(--text);
+				background: light-dark(rgb(51 102 153 / .25), rgb(143 181 224 / .3));
+			}
+
+			h1, h2, h3, h4 {
+				text-wrap: balance;
+			}
+
+			p, li {
+				text-wrap: pretty;
+			}
+
+			[id] {
+				scroll-margin-top: 1.5rem;
 			}
 
 			/* ----------------------------------------------------------
-			   Links
+			   Liens
 			---------------------------------------------------------- */
 
 			a {
-			    color: #4578BC;
+				color: var(--accent);
+				text-decoration-thickness: 1px;
+				text-underline-offset: .1875rem;
 			}
 
-			a:focus,
 			a:hover {
-			    color: #369;
+				color: var(--accent-hover);
+				text-decoration-thickness: 2px;
 			}
 
-			a:active {
-			    color: #000;
+			a:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: .1875rem;
+				border-radius: .1875rem;
 			}
 
-            a:focus-visible {
-                outline: 2px solid;
-                outline-offset: 2px;
-            }
+			.skip {
+				position: absolute;
+				top: .75rem;
+				left: .75rem;
+				padding: .625rem 1rem;
+				border-radius: .375rem;
+				font-weight: 600;
+				color: var(--bg);
+				background: var(--text);
+			}
+
+			.skip:hover {
+				color: var(--bg);
+			}
+
+			.skip:not(:focus) {
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
 
 			/* ----------------------------------------------------------
-			  Transitions
+			   Listes
 			---------------------------------------------------------- */
 
-			a {
-			    transition: color 300ms ease;
+			ul {
+				margin: 0;
+				padding-left: 1.25rem;
+			}
+
+			li + li {
+				margin-top: .25rem;
+			}
+
+			li::marker {
+				color: var(--accent);
 			}
 
 			/* ----------------------------------------------------------
-			   Layout
-			   ------------------------------------------------------- */
+			   En-tête
+			---------------------------------------------------------- */
 
-			body {
-				max-width: 840px;
-				margin: 0 auto;
-				padding: 3rem 1rem;
+			body > header {
+				padding: clamp(3rem, 10vw, 4.5rem) var(--gutter) clamp(2rem, 6vw, 3rem);
+				background: var(--surface);
+			}
+
+			body > header > * + * {
+				margin-top: 1.5rem;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+				font-weight: 800;
+				line-height: 1.05;
+				letter-spacing: -.02em;
+			}
+
+			h1 small {
+				display: block;
+				margin-top: .375rem;
+				font-size: clamp(1.125rem, 1rem + 1vw, 1.375rem);
+				font-weight: 600;
+				line-height: 1.3;
+				letter-spacing: 0;
+				color: var(--accent);
+			}
+
+			body > header p {
+				max-width: 40rem;
+				margin-bottom: 0;
+				font-size: clamp(1.0625rem, 1rem + .4vw, 1.1875rem);
+				line-height: 1.55;
+			}
+
+			nav ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: .625rem;
+				padding: 0;
+				list-style: none;
+			}
+
+			nav li + li {
+				margin-top: 0;
+			}
+
+			nav a {
+				display: inline-flex;
+				align-items: center;
+				min-height: 2.75rem;
+				padding-inline: 1.125rem;
+				border: 1px solid var(--control);
+				border-radius: 999rem;
+				font-weight: 600;
+				color: var(--text);
+				background: var(--bg);
+				text-decoration: none;
+			}
+
+			nav a:hover {
+				color: var(--text);
+				background: var(--accent-soft);
+				border-color: var(--accent);
+			}
+
+			nav a:focus-visible {
+				outline-offset: .125rem;
+				border-radius: 999rem;
 			}
 
 			/* ----------------------------------------------------------
-			   Other
-			   ------------------------------------------------------- */
+			   Contenu
+			---------------------------------------------------------- */
 
-			.pageBreak {
-				break-before: page;
+			main {
+				display: flex;
+				flex-direction: column;
+				gap: clamp(3rem, 8vw, 4.5rem);
+				padding: clamp(3rem, 8vw, 4.5rem) var(--gutter);
+			}
+
+			h2 {
+				margin: 0 0 1.5rem;
+				font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2rem);
+				font-weight: 800;
+				line-height: 1.2;
+				letter-spacing: -.01em;
+			}
+
+			/* Stack et méthodes */
+
+			.panels {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+				gap: 1.5rem;
+			}
+
+			.panels > div {
+				padding: clamp(1.25rem, 4vw, 1.75rem);
+				border-radius: .75rem;
+				background: var(--surface);
+			}
+
+			.panels h3 {
+				margin: 0 0 .75rem;
+				font-size: 1.1875rem;
+				line-height: 1.3;
+			}
+
+			/* Parcours */
+
+			article {
+				padding-block: 2.25rem;
+				border-top: 1px solid var(--line);
+			}
+
+			article:last-child {
+				padding-bottom: 0;
+			}
+
+			article > header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: .25rem 1.5rem;
+				margin-bottom: 1.25rem;
+			}
+
+			article h3 {
+				margin: 0;
+				font-size: clamp(1.3125rem, 1.2rem + .5vw, 1.5rem);
+				font-weight: 800;
+				line-height: 1.25;
+				letter-spacing: -.01em;
+			}
+
+			article h3 > a {
+				color: var(--text);
+				text-decoration-color: var(--accent);
+				text-decoration-thickness: 2px;
+				text-underline-offset: .3rem;
+			}
+
+			article h3 > a:hover {
+				color: var(--accent-hover);
+				text-decoration-thickness: 3px;
+			}
+
+			article h3 small {
+				font-size: 1rem;
+				font-weight: 400;
+				letter-spacing: 0;
+				color: var(--muted);
+			}
+
+			article > header p {
+				margin: 0;
+				font-family: var(--mono);
+				font-size: .875rem;
+				color: var(--muted);
+			}
+
+			h4 {
+				margin: 1.75rem 0 .5rem;
+				font-size: 1.125rem;
+				line-height: 1.35;
+			}
+
+			article > header + h4 {
+				margin-top: 0;
 			}
 
 			/* ----------------------------------------------------------
-			   Dark mode
-			   ---------------------------------------------------------- */
+			   Pied de page
+			---------------------------------------------------------- */
 
-            @media (prefers-color-scheme: dark) {
-                html {
-                    background: #121212;
-                }
+			body > footer {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+				gap: 2.5rem 3rem;
+				padding: clamp(3rem, 8vw, 4rem) var(--gutter);
+				background: var(--surface);
+			}
 
-                body {
-                    color: #e6e6e6;
-                    background-color: #121212;
-                }
+			footer h2 {
+				margin-bottom: .75rem;
+				font-size: 1.5rem;
+			}
 
-                ::-moz-selection {
-                    color: #fff;
-                    background: rgba(143, 181, 224, .3);
-                }
+			footer p {
+				margin: 0 0 .75rem;
+			}
 
-                ::selection {
-                    color: #fff;
-                    background: rgba(143, 181, 224, .3);
-                }
+			address {
+				font-style: normal;
+			}
 
-                a {
-                    color: #8fb5e0;
-                }
+			address ul {
+				padding: 0;
+				list-style: none;
+			}
 
-                a:focus,
-                a:hover {
-                    color: #a4c5e8;
-                }
+			address li + li {
+				margin-top: 0;
+			}
 
-                a:active {
-                    color: #fff;
-                }
-            }
-        </style>
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Cyril Krylatov",
-                "jobTitle": "Développeur front-end senior",
-                "description": "Développeur front-end senior, référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.",
-                "url": "https://cyrilou.me/",
-                "email": "cv@cyrilou.me",
-                "sameAs": [
-                    "https://blog.cyrilou.me/",
-                    "https://github.com/CyrilKrylatov"
-                ],
-                "worksFor": {
-                    "@type": "Organization",
-                    "name": "ComeUp",
-                    "url": "https://comeup.com/"
-                },
-                "knowsAbout": [
-                    "HTML",
-                    "CSS",
-                    "Sass",
-                    "JavaScript",
-                    "Stimulus",
-                    "Bootstrap 5",
-                    "Design Systems",
-                    "Web Performance",
-                    "Accessibility",
-                    "Symfony",
-                    "Twig"
-                ]
-            }
-        </script>
+			address a {
+				display: inline-block;
+				padding-block: .625rem;
+				font-weight: 600;
+			}
+
+			address li:first-child a {
+				font-size: 1.25rem;
+				font-weight: 700;
+			}
+
+			/* ----------------------------------------------------------
+			   Impression
+			---------------------------------------------------------- */
+
+			@media print {
+				:root {
+					color-scheme: light;
+					--surface: #fff;
+					--accent: #000;
+				}
+
+				nav,
+				.skip {
+					display: none;
+				}
+
+				a {
+					text-decoration: none;
+				}
+
+				h2, h3, h4 {
+					break-after: avoid;
+				}
+
+				li {
+					break-inside: avoid;
+				}
+			}
+		</style>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Cyril Krylatov",
+				"jobTitle": "Développeur front-end senior",
+				"description": "Développeur front-end senior, référent HTML/CSS/JS. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.",
+				"url": "https://cyrilou.me/",
+				"email": "cv@cyrilou.me",
+				"sameAs": [
+					"https://blog.cyrilou.me/",
+					"https://github.com/CyrilKrylatov"
+				],
+				"worksFor": {
+					"@type": "Organization",
+					"name": "ComeUp",
+					"url": "https://comeup.com/"
+				},
+				"knowsAbout": [
+					"HTML",
+					"CSS",
+					"Sass",
+					"JavaScript",
+					"Stimulus",
+					"Bootstrap 5",
+					"Design Systems",
+					"Web Performance",
+					"Accessibility",
+					"Symfony",
+					"Twig"
+				]
+			}
+		</script>
 	</head>
 	<body>
+		<a class="skip" href="#contenu">Aller au contenu</a>
+
 		<header>
-			<h1>Cyril Krylatov, développeur front-end senior</h1>
-			<p>Développeur front-end, référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.</p>
+			<h1>Cyril Krylatov, <small>Développeur front-end senior</small></h1>
+			<p>Référent HTML/CSS/JS, a11y, <span lang="en">Web Vitals</span>. 15&nbsp;ans d'expérience, dont 12 à piloter le front d'une marketplace e&#8209;commerce&nbsp;: design system, performance, accessibilité.</p>
+			<nav aria-label="Sur cette page">
+				<ul>
+					<li><a href="#stack">Stack et méthodes</a></li>
+					<li><a href="#parcours">Parcours</a></li>
+					<li><a href="#et-sinon">Et sinon&#8239;?</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
 		</header>
-		<main>
-            <section>
-                <h2>Stack et méthodes</h2>
-                <h3>Langages et frameworks</h3>
-                <ul>
-                    <li>HTML sémantique</li>
-                    <li>CSS moderne : approche design tokens, defensive CSS, custom properties, container queries…</li>
-                    <li>Vanilla JavaScript, Stimulus</li>
-					<li>Symfony UX</li>
-                    <li>Bootstrap 5 en profondeur</li>
-                </ul>
 
-                <h3>Qualité et process</h3>
-                <ul>
-                    <li>recettage systématique avant mise en production</li>
-                    <li>code review du JS écrit par les développeurs back</li>
-					<li>intégration pixel perfect vis-à-vis du fichier Figma</li>
-					<li>amélioration constante de l'accessibilité</li>
-					<li>amélioration des Web Core Vitals</li>
-                </ul>
-            </section>
+		<main id="contenu">
+			<section id="stack">
+				<h2>Stack et méthodes</h2>
+				<div class="panels">
+					<div>
+						<h3>Langages et frameworks</h3>
+						<ul>
+							<li>HTML sémantique</li>
+							<li>CSS moderne&nbsp;: approche design tokens, defensive CSS, custom properties, container queries…</li>
+							<li>Vanilla JavaScript, Stimulus</li>
+							<li>Symfony UX</li>
+							<li>Bootstrap 5 en profondeur</li>
+						</ul>
+					</div>
+					<div>
+						<h3>Qualité et process</h3>
+						<ul>
+							<li>recettage systématique avant mise en production</li>
+							<li>code review du JS écrit par les développeurs back</li>
+							<li>intégration pixel perfect vis-à-vis du fichier Figma</li>
+							<li>amélioration constante de l'accessibilité</li>
+							<li>amélioration des Web Core Vitals</li>
+						</ul>
+					</div>
+				</div>
+			</section>
 
-			<section>
-				<h2>Où et depuis quand je le fais</h2>
+			<section id="parcours">
+				<h2>Expérience professionnelle</h2>
 
-				<h3>
-					Janvier 2017 - maintenant / Développeur front-end, référent front @ <a href="https://comeup.com/">ComeUp</a> (ex <a href="https://5euros.com/">5euros.com</a>)
-				</h3>
+				<article>
+					<header>
+						<h3><a href="https://comeup.com/">ComeUp</a> <small>(ex <a href="https://5euros.com/">5euros.com</a>)</small></h3>
+						<p><time datetime="2017-01">Janvier 2017</time> – maintenant</p>
+					</header>
 
-                <h4>Référent front-end</h4>
-                <ul>
-                    <li>pilotage du codebase front sur la durée,</li>
-                    <li>refactoring par cycles et changements structurels sans interrompre le delivery,</li>
-                    <li>seul intervenant sur le HTML et le CSS, mise en place de d’architecture JavaScript,</li>
-                    <li>code review du JS écrit par les développeurs back avant merge,</li>
-					<li>mise en place de nombreux composants et nouvelles pages,</li>
-                    <li><a href="https://blog.cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/">retour d’expérience détaillé sur mon blog</a>.</li>
-                </ul>
+					<h4>Référent front-end</h4>
+					<ul>
+						<li>pilotage du codebase front sur la durée,</li>
+						<li>refactoring par cycles et changements structurels sans interrompre le delivery,</li>
+						<li>seul intervenant sur le HTML et le CSS, mise en place de d’architecture JavaScript,</li>
+						<li>code review du JS écrit par les développeurs back avant merge,</li>
+						<li>mise en place de nombreux composants et nouvelles pages,</li>
+						<li><a href="https://blog.cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/">retour d’expérience détaillé sur mon blog</a>.</li>
+					</ul>
 
-                <h4>Design System interne — conception, implémentation, documentation</h4>
-                <ul>
-                    <li>design system bâti sur Bootstrap 5 : thème Sass unifié (couleurs, typographie, spacing, breakpoints) ;</li>
-                    <li>tokens exposés en <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">custom properties CSS</a> pour la variation runtime,</li>
-                    <li>conventions de nommage, composants standardisés à partir des primitives Bootstrap ;</li>
-                    <li>rédaction et maintenance de la documentation interne, référence pour toute l’équipe.</li>
-                </ul>
+					<h4>Design System interne — conception, implémentation, documentation</h4>
+					<ul>
+						<li>design system bâti sur Bootstrap 5&nbsp;: thème Sass unifié (couleurs, typographie, spacing, breakpoints)&#8239;;</li>
+						<li>tokens exposés en <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" hreflang="en">custom properties CSS</a> pour la variation runtime,</li>
+						<li>conventions de nommage, composants standardisés à partir des primitives Bootstrap&#8239;;</li>
+						<li>rédaction et maintenance de la documentation interne, référence pour toute l’équipe.</li>
+					</ul>
 
-                <h4>Industrialisation du framework CSS</h4>
-                <ul>
-                    <li>Rationalisation de l’arbre d’imports Bootstrap</li>
-                    <li>mise en place de différents tooling front : d'abord Grunt, puis Webpack Encore, puis Symfony Reprise</li>
-                    <li>résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page</li>
-                </ul>
+					<h4>Industrialisation du framework CSS</h4>
+					<ul>
+						<li>Rationalisation de l’arbre d’imports Bootstrap</li>
+						<li>mise en place de différents tooling front&nbsp;: d'abord Grunt, puis Webpack Encore, puis Symfony Reprise</li>
+						<li>résultat&nbsp;: un CSS léger, sans redondance ni styles qui ne sert pas la page</li>
+					</ul>
 
-                <h4>Sortie progressive de jQuery vers Vanilla JS et Stimulus</h4>
-                <ul>
-                    <li>Problème : grâce à l’ES6, <a href="https://youmightnotneedjquery.com/">jQuery devenait vraiment superflu</a></li>
-                    <li>Refactoring continu du legacy JavaScript</li>
-                    <li>Réécriture en Vanilla JS puis re-structuration via des controllers Stimulus</li>
-                    <li>Résultat : moins de dépendances, code plus lisible, meilleur parsing, découplage HTML/JS</li>
-                </ul>
+					<h4>Sortie progressive de jQuery vers Vanilla JS et Stimulus</h4>
+					<ul>
+						<li>Problème&nbsp;: grâce à l’ES6, <a href="https://youmightnotneedjquery.com/" hreflang="en">jQuery devenait vraiment superflu</a></li>
+						<li>Refactoring continu du legacy JavaScript</li>
+						<li>Réécriture en Vanilla JS puis re-structuration via des controllers Stimulus</li>
+						<li>Résultat&nbsp;: moins de dépendances, code plus lisible, meilleur parsing, découplage HTML/JS</li>
+					</ul>
 
-                <h4>Trois refontes complètes de l’identité visuelle</h4>
-                <ul>
-                    <li>Migration du CSS et du HTML à chaque changement d’identité, sans gel du produit</li>
-                    <li>À chaque changement d’identité correspond ses propres composants et ses propres styles à mettre à jour sans friction</li>
-                </ul>
+					<h4>Trois refontes complètes de l’identité visuelle</h4>
+					<ul>
+						<li>Migration du CSS et du HTML à chaque changement d’identité, sans gel du produit</li>
+						<li>À chaque changement d’identité correspond ses propres composants et ses propres styles à mettre à jour sans friction</li>
+					</ul>
 
-                <h4>Performance et accessibilité mesurées au fil de l’eau</h4>
-                <ul>
-                    <li>Suivi des <a href="https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr">Core Web Vitals</a> sur les pages critiques : repaints/reflows, CLS, INP, préchargement raisonné</li>
-                    <li>Accessibilité : HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés</li>
-                    <li>Perf et a11y vérifiées au même titre à chaque évolution front</li>
-                </ul>
+					<h4>Performance et accessibilité mesurées au fil de l’eau</h4>
+					<ul>
+						<li>Suivi des <a href="https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr">Core Web Vitals</a> sur les pages critiques&nbsp;: repaints/reflows, CLS, INP, préchargement raisonné</li>
+						<li>Accessibilité&nbsp;: HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés</li>
+						<li>Perf et a11y vérifiées au même titre à chaque évolution front</li>
+					</ul>
 
-                <h4>Développement continu du produit</h4>
-                <ul>
-                    <li>Intégration régulière de nouvelles pages et de nouveaux composants</li>
-                    <li>Responsive par défaut</li>
-                    <li><a href="https://defensivecss.dev/">Defensive CSS</a> pour absorber les contenus utilisateurs imprévus</li>
-                </ul>
+					<h4>Développement continu du produit</h4>
+					<ul>
+						<li>Intégration régulière de nouvelles pages et de nouveaux composants</li>
+						<li>Responsive par défaut</li>
+						<li><a href="https://defensivecss.dev/" hreflang="en">Defensive CSS</a> pour absorber les contenus utilisateurs imprévus</li>
+					</ul>
+				</article>
 
-				<h3>
-					Septembre 2014 - Janvier 2017 / Lead front-end developer @ <a href="https://betaseries.com">BetaSeries</a>
-				</h3>
+				<article>
+					<header>
+						<h3><a href="https://betaseries.com">BetaSeries</a></h3>
+						<p><time datetime="2014-09">Septembre 2014</time> – <time datetime="2017-01">janvier 2017</time></p>
+					</header>
+					<ul>
+						<li>mise à plat en CSS (méthodologie BEM) d’une très grosse codebase en Less,</li>
+						<li>montées de versions de Bootstrap</li>
+						<li>refacto de composants jQuery en Vanilla puis avec React (liste de films, agenda, épisodes à voir…),</li>
+						<li>création de la version mobile,</li>
+						<li>création d’un mode nuit avec notamment la mise en place des variables CSS,</li>
+						<li>refacto du code legacy dans des templates Twig en modules réutilisables,</li>
+						<li>TMA venue des utilisateurs.</li>
+					</ul>
+				</article>
 
-				<ul>
-					<li>mise à plat en CSS (méthodologie BEM) d’une très grosse codebase en Less,</li>
-					<li>montées de versions de Bootstrap</li>
-					<li>refacto de composants jQuery en Vanilla puis avec React (liste de films, agenda, épisodes à voir…),</li>
-					<li>création de la version mobile,</li>
-					<li>création d’un mode nuit avec notamment la mise en place des variables CSS,</li>
-					<li>refacto du code legacy dans des templates Twig en modules réutilisables,</li>
-					<li>TMA venue des utilisateurs.</li>
-				</ul>
-				<h3 class="pageBreak">
-					Octobre 2011 - Août 2014 / intégrateur (Magento, WordPress, intégrations en dur) @ <a href="http://colorz.fr">Colorz</a>
-				</h3>
-				<ul>
-					<li>premiers pas dans BEM et SMACSS,</li>
-					<li>apprentissage de jQuery, mootools et Vanilla&nbsp;;</li>
-					<li>apprentissage de l’intégration dans Magento et WordPress,</li>
-					<li>création de starter-kit pour Magento,</li>
-					<li>refacto de codes legacies.</li>
-				</ul>
+				<article>
+					<header>
+						<h3><a href="http://colorz.fr">Colorz</a></h3>
+						<p><time datetime="2011-10">Octobre 2011</time> – <time datetime="2014-08">août 2014</time></p>
+					</header>
+					<ul>
+						<li>premiers pas dans BEM et SMACSS,</li>
+						<li>jQuery, mootools et Vanilla&#8239;;</li>
+						<li>intégration dans Magento et WordPress,</li>
+						<li>création de starter-kit pour Magento,</li>
+						<li>refacto de codes legacies.</li>
+					</ul>
+				</article>
 
-				<h3>Juin 2011 - octobre 2011 / développeur Web junior @ Quatre Vents :</h3>
-				<ul>
-					<li>intégration de newsletters B2B faites par des graphistes print (oui),</li>
-					<li>création de sites évènementiels (support IE6 / 7, j’ai connu)&nbsp;;</li>
-					<li>mises à jour HTML5 / jQuery du site du groupe,</li>
-					<li>mise en place d’une coordination des pôles graphistes / dev pour voir ce qui est techniquement possible ou non de faire,</li>
-					<li>différentes bannières flash.</li>
-				</ul>
+				<article>
+					<header>
+						<h3>Quatre Vents</h3>
+						<p><time datetime="2011-06">Juin 2011</time> – <time datetime="2011-10">octobre 2011</time></p>
+					</header>
+					<ul>
+						<li>intégration de newsletters B2B pour des clients exigeants,</li>
+						<li>création de sites évènementiels (support IE6 / 7, j’ai connu)&#8239;;</li>
+						<li>mises à jour HTML5 / jQuery du site du groupe,</li>
+						<li>mise en place d’une coordination des pôles des graphistes et développeurs pour voir ce qui est techniquement possible ou non de faire,</li>
+						<li>différentes bannières flash.</li>
+					</ul>
+				</article>
 			</section>
 		</main>
+
 		<footer>
-			<section>
-				<h2>Et sinon ?</h2>
-				<p>
-					J’aime bien <a href="http://blog.cyrilou.me/">écrire sur mon blog</a>, la <a href="http://instagram.com/IAmNotCyril">photographie</a> et Lénou, mon chat.
-				</p>
-                <p>Niveau <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34739">équivalent C1</a> en anglais.</p>
+			<section id="et-sinon">
+				<h2>Et sinon&#8239;?</h2>
+				<p>J’aime bien <a href="http://blog.cyrilou.me/">écrire sur mon blog</a>, la <a href="http://instagram.com/IAmNotCyril">photographie</a> et Lénou, mon chat.</p>
+				<p>Niveau <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34739">équivalent C1</a> en anglais.</p>
 			</section>
-			<section>
-				<h2>Envie de me contacter ?</h2>
-                <address>
-                    <a href="mailto:cv@cyrilou.me">cv@cyrilou.me</a> —
-                    <a href="https://blog.cyrilou.me/">blog</a> —
-                    <a href="https://github.com/CyrilKrylatov">GitHub</a>
-                </address>
+			<section id="contact">
+				<h2>Envie de me contacter&#8239;?</h2>
+				<address>
+					<ul role="list">
+						<li><a href="mailto:cv@cyrilou.me">cv@cyrilou.me</a></li>
+						<li><a href="https://blog.cyrilou.me/">Blog</a></li>
+						<li><a href="https://github.com/CyrilKrylatov">GitHub</a></li>
+					</ul>
+				</address>
 			</section>
 		</footer>
 	</body>
