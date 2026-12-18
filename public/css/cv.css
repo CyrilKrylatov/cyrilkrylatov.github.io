@@ -1,7 +1,7 @@
 /* ----------------------------------------------------------
    CV (/cv/), loaded from content/cv/index.njk only.
    Everything is scoped under .cv; variables, links, selection,
-   skip link and pills come from index.css.
+   skip link, pills and the page intro (.page-intro) come from index.css.
 ------------------------------------------------------------- */
 
 /* Same 48rem column as the home page. --col is declared here (not on :root):
@@ -12,51 +12,11 @@
 	display: flex;
 	flex-direction: column;
 	gap: clamp(3rem, 8vw, 4.5rem);
-	padding-bottom: clamp(3rem, 8vw, 4.5rem);
+	padding-block: clamp(3rem, 8vw, 4.5rem);
 }
 
 .cv > section {
 	padding-inline: var(--col);
-}
-
-/* ----------------------------------------------------------
-   Intro
-------------------------------------------------------------- */
-
-.cv > header {
-	padding: clamp(2rem, 6vw, 3rem) var(--col);
-	background: var(--surface);
-}
-
-.cv > header > * {
-	margin: 0;
-}
-
-.cv > header > * + * {
-	margin-top: 1.5rem;
-}
-
-.cv h1 {
-	font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
-	font-weight: 800;
-	line-height: 1.05;
-	letter-spacing: -.02em;
-}
-
-.cv h1 small {
-	display: block;
-	margin-top: .375rem;
-	font-size: clamp(1.125rem, 1rem + 1vw, 1.375rem);
-	font-weight: 600;
-	line-height: 1.3;
-	letter-spacing: 0;
-	color: var(--accent);
-}
-
-.cv > header > p {
-	max-width: 40rem;
-	font-size: clamp(1.0625rem, 1rem + .4vw, 1.1875rem);
-	line-height: 1.55;
 }
 
 /* ----------------------------------------------------------
@@ -71,7 +31,6 @@
 	letter-spacing: -.01em;
 }
 
-/* Scoped to sections so the .pills list in the intro keeps its own reset */
 .cv section ul {
 	margin: 0;
 	padding-left: 1.25rem;
@@ -240,10 +199,10 @@
 
 /* Light colors, hidden skip link and plain links come from index.css */
 @media print {
-	/* Site chrome is dropped on the CV page only */
-	body:has(.cv) .topbar,
-	body:has(.cv) > footer,
-	.cv > header nav {
+	/* Site chrome is dropped on the CV page only; the intro (name, lede) stays */
+	body:has(.cv) .bar,
+	body:has(.cv) .page-intro nav,
+	body:has(.cv) > footer {
 		display: none;
 	}
 
