@@ -2,7 +2,7 @@
 title: '&laquo;&nbsp;Mais ça te prend 5 minutes non ?&nbsp;&raquo;'
 author: Cyril Krylatov
 
-permalink: /2014/03/24/mais-ca-te-prend-5-minutes-non/
+permalink: /blog/2014/03/24/mais-ca-te-prend-5-minutes-non/
 dsq_thread_id:
   - 2498151384
 categories:

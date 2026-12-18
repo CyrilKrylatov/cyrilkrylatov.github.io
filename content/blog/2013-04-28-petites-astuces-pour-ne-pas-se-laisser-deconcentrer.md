@@ -2,7 +2,7 @@
 title: Petites astuces pour ne pas se laisser déconcentrer
 author: Cyril Krylatov
 
-permalink: /2013/04/28/petites-astuces-pour-ne-pas-se-laisser-deconcentrer/
+permalink: /blog/2013/04/28/petites-astuces-pour-ne-pas-se-laisser-deconcentrer/
 dsq_thread_id:
   - 1399486711
 categories:

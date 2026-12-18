@@ -5,6 +5,7 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 import pluginFilters from "./_config/filters.js";
 import pluginGallery from "./_config/gallery.js";
+import metadata from "./_data/metadata.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
@@ -56,7 +57,7 @@ export default async function(eleventyConfig) {
 			language: "fr",
 			title: "Cyrilou, en toute intimité.",
 			subtitle: "J'y parle de choses et d'autres.",
-			base: "https://blog.cyrilou.me/",
+			base: metadata.url,
 			author: {
 				name: "Cyril Krylatov"
 			}

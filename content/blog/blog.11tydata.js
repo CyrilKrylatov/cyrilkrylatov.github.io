@@ -5,5 +5,5 @@ export default {
 		"posts"
 	],
 	"layout": "layouts/post.njk",
-	permalink: (data) => `/${path.basename(data.page.inputPath, path.extname(data.page.inputPath))}/`,
+	permalink: (data) => `/blog/${path.basename(data.page.inputPath, path.extname(data.page.inputPath))}/`,
 };
