@@ -1,8 +1,27 @@
 # Cyril Krylatov, développeur front-end senior
 
-Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à piloter le front d'une marketplace e-commerce : design system, performance, accessibilité.
+Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d’expérience, dont 12 à piloter le front d’une marketplace e-commerce : design system, performance, accessibilité.
+
+Version HTML : https://cyrilou.me/cv/
 
 ## Stack et méthodes
+
+### Avec l’IA
+
+- orchestration multi-agents
+- tâches parallèles grâce aux worktrees
+- utilisation de plusieurs MCP (documentation indexée, Chrome DevTools, Sentry…)
+- optimisation des tokens
+- création de Skills personnalisés pour éviter les tâches répétitives
+- maîtrise du code produit par les agents
+
+### Qualité et process
+
+- recettage systématique avant mise en production
+- code review du JS écrit par les développeurs back
+- intégration pixel perfect vis-à-vis du fichier Figma
+- amélioration constante de l’accessibilité
+- amélioration des Web Core Vitals
 
 ### Langages et frameworks
 
@@ -10,19 +29,11 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 - CSS moderne : approche design tokens, defensive CSS, custom properties, container queries…
 - Vanilla JavaScript, Stimulus
 - Symfony UX
-- Bootstrap 5 en profondeur
-
-### Qualité et process
-
-- recettage systématique avant mise en production
-- code review du JS écrit par les développeurs back
-- intégration pixel perfect vis-à-vis du fichier Figma
-- amélioration constante de l'accessibilité
-- amélioration des Web Core Vitals
+- Bootstrap 5
 
 ## Expérience professionnelle
 
-### Janvier 2017 - maintenant / Développeur front-end, référent front @ [ComeUp](https://comeup.com/) (ex [5euros.com](https://5euros.com/))
+### [ComeUp](https://comeup.com/) (ex [5euros.com](https://5euros.com/)) — janvier 2017 – maintenant
 
 #### Référent front-end
 
@@ -43,7 +54,7 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 #### Industrialisation du framework CSS
 
 - Rationalisation de l’arbre d’imports Bootstrap
-- mise en place de différents tooling front : d'abord Grunt, puis Webpack Encore, puis Symfony Reprise
+- mise en place de différents tooling front : d’abord Grunt, puis Webpack Encore, puis Symfony Reprise
 - résultat : un CSS léger, sans redondance ni styles qui ne sert pas la page
 
 #### Sortie progressive de jQuery vers Vanilla JS et Stimulus
@@ -64,13 +75,18 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 - Accessibilité : HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés
 - Perf et a11y vérifiées au même titre à chaque évolution front
 
+Mesures :
+
+- PageSpeed Insights · mobile : 96 % en performances, 100 % en accessibilité, 100 % en bonnes pratiques, 100 % en SEO et 2/2 en navigation agentique.
+- Google Search Console · Core Web Vitals mobile : près de 4 000 URL offrent une expérience satisfaisante, contre 594 qui présentent encore un problème.
+
 #### Développement continu du produit
 
 - Intégration régulière de nouvelles pages et de nouveaux composants
 - Responsive par défaut
 - [Defensive CSS](https://defensivecss.dev/) pour absorber les contenus utilisateurs imprévus
 
-### Septembre 2014 - Janvier 2017 / Lead front-end developer @ [BetaSeries](https://betaseries.com)
+### [BetaSeries](https://betaseries.com) — septembre 2014 – janvier 2017
 
 - mise à plat en CSS (méthodologie BEM) d’une très grosse codebase en Less,
 - montées de versions de Bootstrap
@@ -80,23 +96,21 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 - refacto du code legacy dans des templates Twig en modules réutilisables,
 - TMA venue des utilisateurs.
 
-### Octobre 2011 - Août 2014 / intégrateur (Magento, WordPress, intégrations en dur) @ [Colorz](http://colorz.fr)
+### [Colorz](http://colorz.fr) — octobre 2011 – août 2014
 
 - premiers pas dans BEM et SMACSS,
-- jQuery, mootools et Vanilla&#8239;;
+- jQuery, mootools et Vanilla ;
 - intégration dans Magento et WordPress,
 - création de starter-kit pour Magento,
-- refacto de codes legacies..
+- refacto de codes legacies.
 
-### Juin 2011 - octobre 2011 / développeur Web junior @ Quatre Vents :
+### Quatre Vents — juin 2011 – octobre 2011
 
 - intégration de newsletters B2B pour des clients exigeants,
-- création de sites évènementiels (support IE6 / 7, j’ai connu)&#8239;;
+- création de sites évènementiels (support IE6 / 7, j’ai connu) ;
 - mises à jour HTML5 / jQuery du site du groupe,
-- mise en place d’une coordination des pôles des graphistes et développeurs pour voir ce qui est possible ou non de faire,
+- mise en place d’une coordination des pôles des graphistes et développeurs pour voir ce qui est techniquement possible ou non de faire,
 - différentes bannières flash.
-
----
 
 ## Et sinon ?
 
