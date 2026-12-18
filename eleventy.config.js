@@ -2,6 +2,7 @@ import { IdAttributePlugin, InputPathToUrlTransformPlugin, HtmlBasePlugin } from
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import pluginNavigation from "@11ty/eleventy-navigation";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { transform } from "lightningcss";
 
 import pluginFilters from "./_config/filters.js";
 import pluginGallery from "./_config/gallery.js";
@@ -34,6 +35,23 @@ export default async function(eleventyConfig) {
 	// Adds the {% css %} paired shortcode
 	eleventyConfig.addBundle("css", {
 		toFileDirectory: "dist",
+		transforms: [
+			// Minify in production builds only, so `npm start` keeps readable CSS.
+			// No `targets`: Lightning CSS minifies without rewriting modern syntax.
+			async function (content) {
+				if (process.env.ELEVENTY_RUN_MODE !== "build") {
+					return content;
+				}
+
+				const { code } = transform({
+					filename: this.page.inputPath,
+					code: Buffer.from(content),
+					minify: true,
+				});
+
+				return code.toString();
+			},
+		],
 	});
 	// Adds the {% js %} paired shortcode
 	eleventyConfig.addBundle("js", {

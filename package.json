@@ -40,6 +40,7 @@
 		"@11ty/eleventy-navigation": "^1.0.5",
 		"@11ty/eleventy-plugin-rss": "^3.1.0",
 		"cross-env": "^10.1.0",
+		"lightningcss": "^1.33.0",
 		"luxon": "^3.7.2",
 		"zod": "^4.6.7",
 		"zod-validation-error": "^5.0.0"
