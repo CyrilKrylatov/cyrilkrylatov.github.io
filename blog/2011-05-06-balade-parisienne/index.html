@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Balade Parisienne</title>
+		<meta name="description" content="Mon p&#39;tit blog.">
+		<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#1b1f24" media="(prefers-color-scheme: dark)">
+        <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="shortcut icon" href="/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <meta name="apple-mobile-web-app-title" content="^ son blog">
+        <link rel="manifest" href="/site.webmanifest">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Cyrilou, en toute intimité">
+		
+
+		<meta name="generator" content="Eleventy v3.1.6">
+		
+		<style>@charset "utf-8";
+
+/* ----------------------------------------------------------
+   Variables (reprises du CV, cyrilou.me)
+------------------------------------------------------------- */
+
+:root {
+	color-scheme: light dark;
+
+	--bg: light-dark(#fff, #121212);
+	--surface: light-dark(#f4f7fb, #1b1f24);
+	--text: light-dark(#1c1f23, #e6e6e6);
+	--muted: light-dark(#595959, #ababab);
+	--line: light-dark(#dde3ea, #2e343b);
+	--accent: light-dark(#336699, #8fb5e0);
+	--accent-hover: light-dark(#1d3d5c, #b5cfec);
+	--accent-soft: light-dark(#e3ecf6, #22303f);
+	--control: light-dark(#7f8e9f, #606d7b); /* bordure des boutons : ≥ 3:1 (RGAA 3.3) */
+
+	--font: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, Adwaita Sans, Cantarell, Ubuntu, roboto, noto, helvetica, arial, sans-serif;
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+
+	/* Largeurs de contenu */
+	--pad: 1.5rem;     /* marge latérale minimale */
+	--measure: 42rem;  /* colonne de lecture d’un article */
+	--list: 48rem;     /* accueil : en-tête et liste des articles */
+	--wide: 72rem;     /* photos, bandeau et pied de page des articles */
+}
+
+/* En-tête et pied de page : 72rem sur les articles, 48rem sur l’accueil.
+   --gutter est déclarée ici (et non sur :root) pour suivre --frame. */
+body {
+	--frame: var(--wide);
+	--gutter: max(var(--pad), (100% - var(--frame)) / 2);
+}
+
+.is-home {
+	--frame: var(--list);
+}
+
+/* ----------------------------------------------------------
+   Base
+------------------------------------------------------------- */
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+/* Défilement doux vers les ancres, sauf si l’utilisateur réduit les animations */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* Le pied de page reste en bas sur les pages courtes (404) */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+	margin: 0;
+	font: 400 1.0625rem/1.6 var(--font);
+	color: var(--text);
+	background: var(--bg);
+	overflow-wrap: break-word;
+	-webkit-font-smoothing: antialiased;
+}
+
+main {
+	flex: 1;
+}
+
+::selection {
+	color: var(--text);
+	background: light-dark(rgb(51 102 153 / .25), rgb(143 181 224 / .3));
+}
+
+h1, h2, h3, h4 {
+	text-wrap: balance;
+}
+
+p, li {
+	text-wrap: pretty;
+}
+
+[id] {
+	scroll-margin-top: 1.5rem;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ----------------------------------------------------------
+   Liens
+------------------------------------------------------------- */
+
+a {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: .1875rem;
+}
+
+a:hover {
+	color: var(--accent-hover);
+	text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: .1875rem;
+	border-radius: .1875rem;
+}
+
+.skip {
+	position: absolute;
+	top: .75rem;
+	left: .75rem;
+	z-index: 2;
+	padding: .625rem 1rem;
+	border-radius: .375rem;
+	font-weight: 600;
+	color: var(--bg);
+	background: var(--text);
+}
+
+.skip:hover {
+	color: var(--bg);
+}
+
+.skip:not(:focus) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Avatar rond (accueil et bandeau des articles) */
+.avatar {
+	display: block;
+	flex: none;
+	border-radius: 50%;
+	background: var(--accent-soft);
+}
+
+/* ----------------------------------------------------------
+   En-tête de l’accueil
+------------------------------------------------------------- */
+
+.hero {
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
+	padding: clamp(2.5rem, 8vw, 4rem) var(--gutter) 2.5rem;
+	background: var(--surface);
+}
+
+.identity {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.25rem 1.5rem;
+}
+
+/* eleventy-img enveloppe l’image dans un <picture> */
+.identity picture {
+	flex: none;
+}
+
+.identity .avatar {
+	width: 6rem;
+	height: 6rem;
+}
+
+.identity > div {
+	min-width: 0;
+}
+
+.hero h1 {
+	margin: 0;
+	font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -.02em;
+}
+
+.hero p {
+	margin: .25rem 0 0;
+	font-size: 1.1875rem;
+	color: var(--muted);
+}
+
+/* Liens en pilules, comme la navigation du CV */
+.pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .625rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pills a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding-inline: 1.125rem;
+	border: 1px solid var(--control);
+	border-radius: 999rem;
+	font-weight: 600;
+	color: var(--text);
+	background: var(--bg);
+	text-decoration: none;
+}
+
+.pills a:hover {
+	color: var(--text);
+	background: var(--accent-soft);
+	border-color: var(--accent);
+}
+
+.pills a:focus-visible {
+	outline-offset: .125rem;
+	border-radius: 999rem;
+}
+
+/* ----------------------------------------------------------
+   Bandeau des articles
+------------------------------------------------------------- */
+
+.topbar {
+	padding: .75rem var(--gutter);
+	background: var(--surface);
+}
+
+.home-link {
+	display: inline-flex;
+	align-items: center;
+	gap: .75rem;
+	min-height: 2.75rem;
+	font-weight: 700;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.home-link:hover {
+	color: var(--text);
+}
+
+.home-link:hover span {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+}
+
+.home-link .avatar {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+/* ----------------------------------------------------------
+   Pages simples (accueil, 404)
+------------------------------------------------------------- */
+
+.page {
+	padding: clamp(2.5rem, 8vw, 4rem) max(var(--pad), (100% - var(--list)) / 2) 4.5rem;
+}
+
+.page > * {
+	margin: 0;
+}
+
+.page > * + * {
+	margin-top: 1.25rem;
+}
+
+/* Futur bloc « Dernier article » au-dessus de la liste */
+.page > section + section {
+	margin-top: 4rem;
+}
+
+/* ----------------------------------------------------------
+   Liste des articles
+------------------------------------------------------------- */
+
+.archive {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.archive h2 {
+	margin: 0;
+	font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -.01em;
+}
+
+.year {
+	display: flex;
+	flex-direction: column;
+	gap: .75rem;
+}
+
+.year h3 {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.posts {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.posts li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: .125rem 1.5rem;
+	padding-block: .5rem;
+	border-bottom: 1px solid var(--line);
+}
+
+/* Dates : mono, atténuées, comme sur le CV */
+.posts time,
+.post-header p,
+.post-nav-label {
+	font-family: var(--mono);
+	font-size: .875rem;
+	color: var(--muted);
+}
+
+.posts time {
+	white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   Article
+------------------------------------------------------------- */
+
+.post-header {
+	display: flex;
+	flex-direction: column;
+	gap: .75rem;
+	padding: clamp(2.5rem, 8vw, 4rem) max(var(--pad), (100% - var(--measure)) / 2) 2.5rem;
+}
+
+.post-header h1,
+.page > h1 {
+	font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -.02em;
+}
+
+.post-header h1,
+.post-header p {
+	margin: 0;
+}
+
+/* Colonne de lecture de 42rem ; une photo seule s’élargit jusqu’à --wide,
+   une galerie prend toute la largeur. Les marges latérales sont calculées
+   ici (100% = largeur de .prose) pour que la galerie s’aligne sur le texte. */
+.prose {
+	--text-gutter: max(var(--pad), (100% - var(--measure)) / 2);
+	--wide-gutter: max(var(--pad), (100% - var(--wide)) / 2);
+
+	padding-bottom: 3.5rem;
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.prose > * {
+	margin-block: 0;
+	margin-inline: var(--text-gutter);
+}
+
+.prose > * + * {
+	margin-top: 1.25rem;
+}
+
+.prose > :is(picture, img, .photo) {
+	margin-inline: var(--wide-gutter);
+}
+
+/* Paragraphes vides laissés par Markdown autour du HTML importé de WordPress */
+.prose p:empty {
+	display: none;
+}
+
+/* Paragraphe d’introduction des anciens articles */
+.prose :is(.is-intro, .intro) {
+	font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.3125rem);
+	line-height: 1.55;
+}
+
+.prose h2 {
+	font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -.01em;
+}
+
+.prose h3 {
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.prose > h2 {
+	margin-top: 3rem;
+}
+
+.prose > h3 {
+	margin-top: 2.25rem;
+}
+
+.prose > :is(h2, h3) + * {
+	margin-top: .75rem;
+}
+
+.prose :is(ul, ol) {
+	padding-left: 1.25rem;
+}
+
+.prose li + li {
+	margin-top: .25rem;
+}
+
+.prose li::marker {
+	color: var(--accent);
+}
+
+/* Citations : même carte que les panneaux du CV */
+.prose blockquote {
+	padding: 1.25rem 1.5rem;
+	border-radius: .75rem;
+	background: var(--surface);
+}
+
+.prose blockquote > * {
+	margin: 0;
+}
+
+.prose blockquote > * + * {
+	margin-top: .75rem;
+}
+
+.prose :is(code, pre) {
+	font-family: var(--mono);
+	font-size: .875em;
+}
+
+.prose pre {
+	overflow-x: auto;
+	padding: 1rem 1.25rem;
+	border-radius: .75rem;
+	line-height: 1.5;
+	background: var(--surface);
+}
+
+/* Code coloré importé de WordPress (tableau avec numéros de ligne) */
+.prose .wp_syntax {
+	overflow-x: auto;
+	border-radius: .75rem;
+	background: var(--surface);
+}
+
+.prose .wp_syntax table {
+	border-collapse: collapse;
+}
+
+.prose .wp_syntax td {
+	padding: 1rem .75rem;
+	vertical-align: top;
+}
+
+.prose .wp_syntax pre {
+	overflow: visible;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.prose .line_numbers {
+	color: var(--muted);
+	text-align: right;
+	user-select: none;
+}
+
+/* ----------------------------------------------------------
+   Photos
+------------------------------------------------------------- */
+
+.prose picture,
+.prose img {
+	display: block;
+}
+
+.prose img {
+	margin-inline: auto;
+	border-radius: .5rem;
+	background: var(--surface);
+}
+
+/* Une photo tient toujours dans la hauteur de l’écran */
+.prose > picture img,
+.prose > img,
+.gallery img,
+.photo img {
+	width: auto;
+	max-height: calc(100svh - 2rem);
+}
+
+/* Galerie : bande de photos à faire défiler horizontalement (voir _config/gallery.js).
+   La première photo s’aligne sur le texte, la bande va jusqu’aux bords de l’écran. */
+.prose > .gallery {
+	display: flex;
+	gap: .5rem;
+	margin-inline: 0;
+	padding: 0 var(--text-gutter) .75rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: var(--text-gutter);
+	scrollbar-width: thin;
+	scrollbar-color: var(--control) transparent;
+}
+
+.gallery > * {
+	flex: none;
+	scroll-snap-align: start;
+}
+
+/* Hauteur fixe : la largeur découle du ratio (attributs width/height), sans décalage au chargement */
+.gallery img {
+	height: clamp(22rem, 45vw, 32rem);
+	margin: 0;
+}
+
+.gallery:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+/* ----------------------------------------------------------
+   Article précédent / suivant
+------------------------------------------------------------- */
+
+.post-nav {
+	display: grid;
+	gap: 1rem;
+	padding: 0 max(var(--pad), (100% - var(--measure)) / 2) 4.5rem;
+}
+
+.post-nav a {
+	display: flex;
+	flex-direction: column;
+	gap: .25rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: .75rem;
+	color: var(--text);
+	background: var(--surface);
+	text-decoration: none;
+}
+
+.post-nav a:hover {
+	color: var(--text);
+	background: var(--accent-soft);
+}
+
+.post-nav a:focus-visible {
+	border-radius: .75rem;
+}
+
+.post-nav-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: .2em;
+}
+
+@media (min-width: 40em) {
+	.post-nav {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.post-nav [rel="next"] {
+		grid-column: 2;
+		text-align: right;
+	}
+}
+
+/* ----------------------------------------------------------
+   Pied de page
+------------------------------------------------------------- */
+
+body > footer {
+	padding: 2.5rem var(--gutter);
+	background: var(--surface);
+}
+
+body > footer p {
+	margin: 0;
+	font-size: .9375rem;
+	color: var(--muted);
+}
+
+body > footer p + p {
+	margin-top: .375rem;
+}
+
+/* Mention du design, comme sur le CV */
+.credits svg {
+	vertical-align: middle;
+}
+
+/* ----------------------------------------------------------
+   Impression
+------------------------------------------------------------- */
+
+@media print {
+	:root {
+		color-scheme: light;
+		--surface: #fff;
+		--accent: #000;
+	}
+
+	.skip,
+	.hero nav,
+	.post-nav {
+		display: none;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	h1, h2, h3 {
+		break-after: avoid;
+	}
+
+	/* Sur papier, la galerie passe à la ligne au lieu de défiler */
+	.prose > .gallery {
+		flex-wrap: wrap;
+		overflow: visible;
+	}
+
+	picture,
+	li {
+		break-inside: avoid;
+	}
+}</style>
+
+	</head>
+	<body>
+		<a class="skip" href="#contenu">Aller au contenu</a>
+		<header class="topbar">
+			<a class="home-link" href="/"><picture><source type="image/webp" srcset="/img/6iPhycOx2P-80.webp"><img loading="eager" decoding="async" class="avatar" src="/img/6iPhycOx2P-80.jpeg" width="80" height="80" alt=""></picture><span>Cyrilou, en toute intimité</span></a>
+		</header>
+
+		<main id="contenu">
+			<article>
+	<header class="post-header">
+		<h1 id="balade-parisienne">Balade Parisienne</h1>
+		<p><time datetime="2011-05-06">6 mai 2011</time></p>
+	</header>
+
+	<div class="prose">
+		<p>La semaine dernière, je suis allé faire 2 3 photos dans le centre de Paris, avec V., qui voulait que je lui apprenne les bases de la photographie &amp; comment utiliser son 450D. L’occasion pour moi de ressortir le D90 avec tantôt le 8mm FishEye, tantôt le 85mm f2.</p>
+<p style="text-align:center;">
+  <a href="http://www.flickr.com/photos/dondapo/5693282097/" title="DSC_8268 de Cyril Krylatov, sur Flickr"><picture><source type="image/webp" srcset="/blog/2011-05-06-balade-parisienne/sG3afNP0Ow-640.webp"><img loading="lazy" decoding="async" src="/blog/2011-05-06-balade-parisienne/sG3afNP0Ow-640.jpeg" width="640" height="425" alt="DSC_8268"></picture></a>
+</p>
+<!--more-->
+<p style="text-align:center;">
+  <a href="http://www.flickr.com/photos/dondapo/5693847852/" title="DSC_8258 de Cyril Krylatov, sur Flickr"><picture><source type="image/webp" srcset="/blog/2011-05-06-balade-parisienne/xEQl98L8vK-640.webp"><img loading="lazy" decoding="async" src="/blog/2011-05-06-balade-parisienne/xEQl98L8vK-640.jpeg" width="640" height="425" alt="DSC_8258"></picture></a><br><em>&laquo;&nbsp;J&rsquo;AI VU UN FIREFOX EN VRAI IL ETAIT TROP MIIIINIIION.&nbsp;&raquo; (non, V, je ne peux pas aller te le donner et non, ça ne sert à rien de me supplier & de vouloir me le faire payer dans la suite. Cordialement.)</em>
+</p>
+<p style="text-align:center;">
+  <a href="http://www.flickr.com/photos/dondapo/5693860982/" title="DSC_8279 de Cyril Krylatov, sur Flickr"><picture><source type="image/webp" srcset="/blog/2011-05-06-balade-parisienne/fVHv8vXK83-640.webp"><img loading="lazy" decoding="async" src="/blog/2011-05-06-balade-parisienne/fVHv8vXK83-640.jpeg" width="640" height="425" alt="DSC_8279"></picture></a><br><em>Photo difficile à prendre. J&rsquo;étais avec le 85mm f2 (full manuel), de l&rsquo;autre côté de la rue, avec beaucoup de passage. Quartier Latin de Paris, sur la terrasse d&rsquo;Häagen-Dazs. La brune venait tout juste de faire un malaise.</em>
+</p>
+<p style="text-align:center;">
+  <a href="http://www.flickr.com/photos/dondapo/5693858610/" title="DSC_8277 de Cyril Krylatov, sur Flickr"><picture><source type="image/webp" srcset="/blog/2011-05-06-balade-parisienne/I_HPLUGTwL-640.webp"><img loading="lazy" decoding="async" src="/blog/2011-05-06-balade-parisienne/I_HPLUGTwL-640.jpeg" width="640" height="425" alt="DSC_8277"></picture></a><br><em>Sur un arbre, derrière Notre-Dame de Paris. Au 85mm f2.</em>
+</p>
+<p>Voilà voilà. Prochaines photos à la prochaine soirée qui aura un thème spécial. On en reparlera d’ici là.</p>
+<p>EDIT: le lien vers <a href="http://www.flickr.com/photos/dondapo/sets/72157626536382661/">l’album flickr</a>, tant qu’à faire.</p>
+
+	</div>
+</article>
+<nav class="post-nav" aria-label="Autres articles">
+	<a href="/blog/2011-04-16-il-parait-que-ca-fait-longtemps-que-je-ne-blog-pas/" rel="prev"><span class="post-nav-label"><span aria-hidden="true">← </span>Article précédent</span><span class="post-nav-title">Il parait que ça fait longtemps que je ne blog pas.</span></a>
+	<a href="/blog/2011-05-10-soiree-annees-30/" rel="next"><span class="post-nav-label">Article suivant<span aria-hidden="true"> →</span></span><span class="post-nav-title">Soirée années 30</span></a>
+</nav>
+
+		</main>
+
+		<footer>
+			<p>Fabriqué avec <a href="https://www.11ty.dev/">Eleventy v3.1.6</a>.</p>
+			<p class="credits">Design généré avec <svg fill="#d97757" height="1em" viewBox="0 0 100 100" aria-hidden="true"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"></path></svg> Claude Design. Textes écrits par un humain.</p>
+		</footer>
+		
+	</body>
+</html>
