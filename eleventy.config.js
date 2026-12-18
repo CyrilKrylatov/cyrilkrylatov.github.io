@@ -57,6 +57,9 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addBundle("js", {
 		toFileDirectory: "dist",
 	});
+	// Adds the {% pageIntro %} paired shortcode: the page title block shown
+	// under the site bar (home, posts, CV), output by layouts/base.njk
+	eleventyConfig.addBundle("pageIntro");
 
 	// Official plugins
 	eleventyConfig.addPlugin(pluginNavigation);

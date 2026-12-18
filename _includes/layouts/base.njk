@@ -1,4 +1,6 @@
 {% set isHome = page.url == "/" -%}
+{% set isPost = "posts" in (tags or []) -%}
+{% set isCv = page.url == metadata.author.url -%}
 <!doctype html>
 <html lang="{{ metadata.language }}">
 	<head>
@@ -19,8 +21,6 @@
 		{#- Canonical, Open Graph, Twitter and JSON-LD for every page but the 404. Page overrides: `og.type`, `og.title`, `og.description`, `og.image`, `og.imageAlt` #}
 		{%- if page.url != "/404.html" %}
 		{%- set absoluteUrl = page.url | htmlBaseUrl(metadata.url) %}
-		{%- set isPost = "posts" in (tags or []) %}
-		{%- set isCv = page.url == metadata.author.url %}
 		{%- set ogType = og.type or ("article" if isPost else ("profile" if isCv else "website")) %}
 		{%- set ogImage = metadata.social.image %}
 		<link rel="canonical" href="{{ absoluteUrl }}">
@@ -99,28 +99,22 @@
 	<body{% if isHome %} class="is-home"{% endif %}>
 		<a class="skip" href="#contenu">Aller au contenu</a>
 
-		{%- if isHome %}
-		<header class="hero">
-			<div class="identity">
-				<img class="avatar" src="/images/logo.jpg" width="192" height="192" alt="" loading="eager">
-				<div>
-					<h1>{{ metadata.title }}</h1>
-					<p>{{ metadata.description }}</p>
-				</div>
+		<header class="site-header">
+			<div class="bar">
+				<a class="home-link" href="/"><img class="avatar" src="/images/logo.jpg" width="80" height="80" alt="" loading="eager"><span>{{ metadata.title }}</span></a>
+				<nav class="site-nav" aria-label="Principale">
+					<ul>
+						{#- Posts belong to the « Articles » section: aria-current="true", not "page" #}
+						<li><a href="/"{% if isHome %} aria-current="page"{% elif isPost %} aria-current="true"{% endif %}>Articles</a></li>
+						<li><a href="{{ metadata.author.url }}"{% if isCv %} aria-current="page"{% endif %}>CV</a></li>
+						<li><a href="/feed/feed.xml">Flux Atom</a></li>
+						<li><a href="https://github.com/CyrilKrylatov/">GitHub</a></li>
+					</ul>
+				</nav>
 			</div>
-			<nav aria-label="Liens">
-				<ul class="pills">
-					<li><a href="{{ metadata.author.url }}">Mon CV</a></li>
-					<li><a href="/feed/feed.xml">Flux Atom</a></li>
-					<li><a href="https://github.com/CyrilKrylatov/">GitHub</a></li>
-				</ul>
-			</nav>
+			{#- Title block of the page, filled with {% pageIntro %} (empty on the 404) #}
+			{% getBundle "pageIntro" %}
 		</header>
-		{%- else %}
-		<header class="topbar">
-			<a class="home-link" href="/"><img class="avatar" src="/images/logo.jpg" width="80" height="80" alt="" loading="eager"><span>{{ metadata.title }}</span></a>
-		</header>
-		{%- endif %}
 
 		<main id="contenu">
 			{{ content | safe }}

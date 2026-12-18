@@ -1,3 +1,10 @@
+{%- set oldestPost = collections.posts | first %}
+{%- pageIntro %}
+<div class="page-intro">
+	<h1>{{ metadata.description }}</h1>
+	<p class="meta">{{ collections.posts | length }} articles depuis {{ oldestPost.date | readableDate("yyyy") }}</p>
+</div>
+{%- endpageIntro %}
 <div class="card">
 	<h2>Développeur front-end senior</h2>
 	<p>Référent HTML/CSS/JS, a11y, <span lang="en">Web Vitals</span>. 15&nbsp;ans d’expérience, dont 12 à piloter le front d’une marketplace e&#8209;commerce&nbsp;: design system, performance, accessibilité.</p>
