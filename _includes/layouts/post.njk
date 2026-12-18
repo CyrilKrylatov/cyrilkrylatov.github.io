@@ -1,19 +1,28 @@
 ---
 layout: layouts/base.njk
 ---
-<h1>{{ title }}</h1>
+<article>
+	<header class="post-header">
+		<h1>{{ title }}</h1>
+		<p><time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></p>
+	</header>
 
-<time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
-
-{{ content | safe }}
+	<div class="prose">
+		{{ content | safe }}
+	</div>
+</article>
 
 {%- if collections.posts %}
 {%- set previousPost = collections.posts | getPreviousCollectionItem %}
 {%- set nextPost = collections.posts | getNextCollectionItem %}
 {%- if nextPost or previousPost %}
-<ul class="links-nextprev">
-	{%- if previousPost %}<li class="links-nextprev-prev">← <a href="{{ previousPost.url }}">{{ previousPost.data.title }}</a></li>{% endif %}
-	{%- if nextPost %}<li class="links-nextprev-next"><a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a> →</li>{% endif %}
-</ul>
+<nav class="post-nav" aria-label="Autres articles">
+	{%- if previousPost %}
+	<a href="{{ previousPost.url }}" rel="prev"><span class="post-nav-label"><span aria-hidden="true">← </span>Article précédent</span><span class="post-nav-title">{{ previousPost.data.title }}</span></a>
+	{%- endif %}
+	{%- if nextPost %}
+	<a href="{{ nextPost.url }}" rel="next"><span class="post-nav-label">Article suivant<span aria-hidden="true"> →</span></span><span class="post-nav-title">{{ nextPost.data.title }}</span></a>
+	{%- endif %}
+</nav>
 {%- endif %}
 {%- endif %}

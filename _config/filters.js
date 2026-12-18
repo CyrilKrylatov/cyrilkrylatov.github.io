@@ -1,9 +1,37 @@
 import { DateTime } from "luxon";
 
+// « 1er septembre », « 6 septembre »
+const frenchDayMonth = (date) => `${date.day === 1 ? "1er" : date.day} ${date.toFormat("LLLL")}`;
+
 export default function(eleventyConfig) {
+	// Sans format : « 6 septembre 2026 ». Avec format : tokens Luxon, en français.
 	eleventyConfig.addFilter("readableDate", (dateObj, format, zone) => {
 		// Formatting tokens for Luxon: https://moment.github.io/luxon/#/formatting?id=table-of-tokens
-		return DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).toFormat(format || "dd LLLL yyyy");
+		const date = DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).setLocale("fr");
+
+		return format ? date.toFormat(format) : `${frenchDayMonth(date)} ${date.year}`;
+	});
+
+	// « 6 septembre », pour la liste des articles déjà rangée par année
+	eleventyConfig.addFilter("readableDayMonth", (dateObj) => {
+		return frenchDayMonth(DateTime.fromJSDate(dateObj, { zone: "utc" }).setLocale("fr"));
+	});
+
+	// Articles du plus récent au plus ancien, regroupés par année : [{ year, posts }]
+	eleventyConfig.addFilter("postsByYear", (posts) => {
+		const years = new Map();
+
+		for (const post of [...(posts || [])].reverse()) {
+			const year = post.date.getUTCFullYear();
+
+			if (!years.has(year)) {
+				years.set(year, []);
+			}
+
+			years.get(year).push(post);
+		}
+
+		return [...years].map(([year, posts]) => ({ year, posts }));
 	});
 
 	eleventyConfig.addFilter("htmlDateString", (dateObj) => {

@@ -1,14 +1,13 @@
-{% set currentYear = "" %}
-
-<ul reversed class="postlist">
-{% for post in postslist | reverse %}
-    {% set postYear = post.date | readableDate("yyyy") %}
-    {% if postYear != currentYear %}
-        {% set currentYear = postYear %}
-        <li class="year-separator">{{ currentYear }}</li>
-    {% endif %}
-	<li class="postlist-item{% if post.url == url %} postlist-item-active{% endif %}">
-		<a href="{{ post.url }}" class="postlist-link">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
-	</li>
-{% endfor %}
-</ul>
+<section class="archive">
+	<h2>Tous les articles</h2>
+	{%- for group in postslist | postsByYear %}
+	<div class="year">
+		<h3>{{ group.year }}</h3>
+		<ul class="posts">
+			{%- for post in group.posts %}
+			<li><a href="{{ post.url }}">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a><time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDayMonth }}</time></li>
+			{%- endfor %}
+		</ul>
+	</div>
+	{%- endfor %}
+</section>
