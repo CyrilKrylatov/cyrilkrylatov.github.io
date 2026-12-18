@@ -393,6 +393,46 @@
 			}
 
 			/* ----------------------------------------------------------
+			   Figures
+			---------------------------------------------------------- */
+
+			/* Même carte que .panels : surface, coins .75rem */
+			figure {
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+				margin: 1.5rem 0;
+				padding: clamp(.75rem, 3vw, 1.25rem);
+				border-radius: .75rem;
+				background: var(--surface);
+			}
+
+			/* width/height en HTML réservent le ratio (pas de CLS), height: auto le conserve */
+			figure img {
+				display: block;
+				max-width: 100%;
+				height: auto;
+				border-radius: .5rem;
+				background: var(--bg);
+			}
+
+			figcaption {
+				display: flex;
+				flex-direction: column;
+				gap: .25rem;
+				padding-inline: .25rem;
+				font-size: .9375rem;
+				line-height: 1.5;
+			}
+
+			/* Source de la capture : même registre que les dates (mono, atténué) */
+			figcaption > span {
+				font-family: var(--mono);
+				font-size: .8125rem;
+				color: var(--muted);
+			}
+
+			/* ----------------------------------------------------------
 			   Impression
 			---------------------------------------------------------- */
 
@@ -416,7 +456,8 @@
 					break-after: avoid;
 				}
 
-				li {
+				li,
+				figure {
 					break-inside: avoid;
 				}
 			}
@@ -563,6 +604,16 @@
 						<li>Accessibilité&nbsp;: HTML sémantique, navigation clavier, gestion du focus (modales, dropdowns), contrastes vérifiés</li>
 						<li>Perf et a11y vérifiées au même titre à chaque évolution front</li>
 					</ul>
+
+					<figure>
+						<img src="screenshot_performance_mobile.png" width="960" height="536" loading="lazy" decoding="async" alt="Scores PageSpeed Insights sur mobile : performances 96, accessibilité 100, bonnes pratiques 100, SEO 100, navigation agentique 2/2.">
+						<figcaption><span>PageSpeed Insights · mobile</span> 96&nbsp;% en performances, 100&nbsp;% en accessibilité, 100&nbsp;% en bonnes pratiques, 100&nbsp;% en SEO et 2/2 en navigation agentique.</figcaption>
+					</figure>
+
+					<figure>
+						<img src="screenshot_url_rapides_mobile.png" width="840" height="395" loading="lazy" decoding="async" alt="Graphique Google Search Console des Core Web Vitals sur mobile : près de 4&nbsp;000 URL satisfaisantes contre 594 URL à améliorer.">
+						<figcaption><span>Google Search Console · Core Web Vitals mobile</span> Près de 4&nbsp;000 URL offrent une expérience satisfaisante, contre 594 qui présentent encore un problème.</figcaption>
+					</figure>
 
 					<h4>Développement continu du produit</h4>
 					<ul>
