@@ -6,6 +6,6 @@ export default {
 	author: {
 		name: "Cyril Krylatov",
 		email: "blog@cyrilou.me",
-		url: "https://cyrilou.me/cv/"
+		url: "/cv/"
 	}
 }

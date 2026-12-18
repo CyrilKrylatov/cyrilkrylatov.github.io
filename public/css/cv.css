@@ -93,20 +93,8 @@
 	gap: 1.5rem;
 }
 
-.cv .panels > div {
-	padding: clamp(1.25rem, 4vw, 1.75rem);
-	border-radius: .75rem;
-	background: var(--surface);
-}
-
 .cv .panels > div:first-child {
 	grid-column: 1 / -1;
-}
-
-.cv .panels h3 {
-	margin: 0 0 .75rem;
-	font-size: 1.1875rem;
-	line-height: 1.3;
 }
 
 .cv .panels h3:has(svg) {
