@@ -21,7 +21,7 @@
 		{#- Canonical, Open Graph, Twitter and JSON-LD for every page but the 404. Page overrides: `og.type`, `og.title`, `og.description`, `og.image`, `og.imageAlt` #}
 		{%- if page.url != "/404.html" %}
 		{%- set absoluteUrl = page.url | htmlBaseUrl(metadata.url) %}
-		{%- set isPost = "posts" in tags %}
+		{%- set isPost = "posts" in (tags or []) %}
 		{%- set isCv = page.url == metadata.author.url %}
 		{%- set ogType = og.type or ("article" if isPost else ("profile" if isCv else "website")) %}
 		{%- set ogImage = metadata.social.image %}
