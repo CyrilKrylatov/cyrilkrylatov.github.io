@@ -34,6 +34,9 @@ export default function(eleventyConfig) {
 		return [...years].map(([year, posts]) => ({ year, posts }));
 	});
 
+	// Prepends the schema.org JSON-LD context, keeping it as the first key
+	eleventyConfig.addFilter("schemaOrg", (data) => ({ "@context": "https://schema.org", ...data }));
+
 	eleventyConfig.addFilter("htmlDateString", (dateObj) => {
 		// dateObj input: https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
 		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat('yyyy-LL-dd');

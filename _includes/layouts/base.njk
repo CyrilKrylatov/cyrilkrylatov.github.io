@@ -18,6 +18,62 @@
 		{#- Per-page extra head markup (empty unless a page fills it with {% headExtra %}) #}
 		{% getBundle "headExtra" %}
 
+		{#- Canonical, Open Graph, Twitter and JSON-LD for every page but the 404. Page overrides: `og.type`, `og.title`, `og.description`, `og.image`, `og.imageAlt` #}
+		{%- if page.url != "/404.html" %}
+		{%- set absoluteUrl = page.url | htmlBaseUrl(metadata.url) %}
+		{%- set isPost = "posts" in tags %}
+		{%- set isCv = page.url == metadata.author.url %}
+		{%- set ogType = og.type or ("article" if isPost else ("profile" if isCv else "website")) %}
+		{%- set ogImage = metadata.social.image %}
+		<link rel="canonical" href="{{ absoluteUrl }}">
+
+		<meta property="og:type" content="{{ ogType }}">
+		<meta property="og:site_name" content="{{ metadata.social.siteName }}">
+		<meta property="og:locale" content="{{ metadata.social.locale }}">
+		<meta property="og:url" content="{{ absoluteUrl }}">
+		<meta property="og:title" content="{{ og.title or title or metadata.title }}">
+		<meta property="og:description" content="{{ og.description or description or metadata.description }}">
+		<meta property="og:image" content="{{ (og.image or ogImage.path) | htmlBaseUrl(metadata.url) }}">
+		{%- if not og.image %}
+		<meta property="og:image:type" content="{{ ogImage.type }}">
+		<meta property="og:image:width" content="{{ ogImage.width }}">
+		<meta property="og:image:height" content="{{ ogImage.height }}">
+		{%- endif %}
+		<meta property="og:image:alt" content="{{ og.imageAlt or ogImage.alt }}">
+		{%- if ogType == "profile" %}
+		<meta property="profile:first_name" content="{{ metadata.social.profile.firstName }}">
+		<meta property="profile:last_name" content="{{ metadata.social.profile.lastName }}">
+		{%- endif %}
+
+		<meta name="twitter:card" content="summary_large_image">
+
+		{%- if isCv %}
+		{%- set jsonLd = metadata.person | schemaOrg %}
+		{%- elif isPost %}
+		{%- set jsonLd = ({
+			"@type": "BlogPosting",
+			"headline": title,
+			"datePublished": page.date | htmlDateString,
+			"url": absoluteUrl,
+			"inLanguage": metadata.language,
+			"author": metadata.person
+		} | schemaOrg) %}
+		{%- elif isHome %}
+		{%- set jsonLd = ({
+			"@type": "WebSite",
+			"name": metadata.title,
+			"url": absoluteUrl,
+			"description": metadata.description,
+			"inLanguage": metadata.language,
+			"author": metadata.person
+		} | schemaOrg) %}
+		{%- endif %}
+		{%- if jsonLd %}
+		{#- `<` is escaped so that no value can close the script element #}
+		<script type="application/ld+json">{{ jsonLd | dump(2) | replace("<", "\\u003c") | safe }}</script>
+		{%- endif %}
+		{%- endif %}
+
 		<meta name="generator" content="{{ eleventy.generator }}">
 
 		{#-
