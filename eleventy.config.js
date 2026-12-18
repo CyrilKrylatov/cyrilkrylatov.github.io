@@ -39,6 +39,8 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addBundle("js", {
 		toFileDirectory: "dist",
 	});
+	// Adds the {% headExtra %} paired shortcode: per-page extra markup for <head>
+	eleventyConfig.addBundle("headExtra");
 
 	// Official plugins
 	eleventyConfig.addPlugin(pluginNavigation);

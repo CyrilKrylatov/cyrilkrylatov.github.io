@@ -31,7 +31,7 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 - seul intervenant sur le HTML et le CSS, mise en place de d’architecture JavaScript,
 - code review du JS écrit par les développeurs back avant merge,
 - mise en place de nombreux composants et nouvelles pages,
-- [retour d’expérience détaillé sur mon blog](https://blog.cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/).
+- [retour d’expérience détaillé sur mon blog](https://cyrilou.me/blog/2024-10-01-10-ans-a-soccuper-du-front-du-meme-site-comment-ca-va/).
 
 #### Design System interne — conception, implémentation, documentation
 
@@ -100,10 +100,10 @@ Référent HTML/CSS/JS, a11y, Web Vitals. 15 ans d'expérience, dont 12 à pilot
 
 ## Et sinon ?
 
-J’aime bien [écrire sur mon blog](http://blog.cyrilou.me/), la [photographie](http://instagram.com/IAmNotCyril) et Lénou, mon chat.
+J’aime bien [écrire sur mon blog](https://cyrilou.me/), la [photographie](http://instagram.com/IAmNotCyril) et Lénou, mon chat.
 
 Niveau [équivalent C1](https://www.service-public.gouv.fr/particuliers/vosdroits/F34739) en anglais.
 
 ## Envie de me contacter ?
 
-[cv@cyrilou.me](mailto:cv@cyrilou.me) — [blog](https://blog.cyrilou.me/) — [GitHub](https://github.com/CyrilKrylatov)
+[cv@cyrilou.me](mailto:cv@cyrilou.me) — [blog](https://cyrilou.me/) — [GitHub](https://github.com/CyrilKrylatov)
