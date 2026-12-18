@@ -373,24 +373,29 @@ a:focus-visible {
 	margin: 0;
 }
 
-/* Colonne de lecture ; les photos peuvent s’élargir jusqu’à --wide */
+/* Colonne de lecture de 42rem ; une photo seule s’élargit jusqu’à --wide,
+   une galerie prend toute la largeur. Les marges latérales sont calculées
+   ici (100% = largeur de .prose) pour que la galerie s’aligne sur le texte. */
 .prose {
-	padding: 0 var(--pad) 3.5rem;
+	--text-gutter: max(var(--pad), (100% - var(--measure)) / 2);
+	--wide-gutter: max(var(--pad), (100% - var(--wide)) / 2);
+
+	padding-bottom: 3.5rem;
 	font-size: 1.125rem;
 	line-height: 1.7;
 }
 
 .prose > * {
-	max-width: var(--measure);
-	margin: 0 auto;
+	margin-block: 0;
+	margin-inline: var(--text-gutter);
 }
 
 .prose > * + * {
 	margin-top: 1.25rem;
 }
 
-.prose > :is(picture, .grid-photos, .photo) {
-	max-width: var(--wide);
+.prose > :is(picture, img, .photo) {
+	margin-inline: var(--wide-gutter);
 }
 
 /* Paragraphes vides laissés par Markdown autour du HTML importé de WordPress */
@@ -516,32 +521,42 @@ a:focus-visible {
 
 /* Une photo tient toujours dans la hauteur de l’écran */
 .prose > picture img,
-.grid-photos img,
+.prose > img,
+.gallery img,
 .photo img {
 	width: auto;
 	max-height: calc(100svh - 2rem);
 }
 
-.grid-photos {
+/* Galerie : bande de photos à faire défiler horizontalement (voir _config/gallery.js).
+   La première photo s’aligne sur le texte, la bande va jusqu’aux bords de l’écran. */
+.prose > .gallery {
 	display: flex;
-	flex-direction: column;
 	gap: .5rem;
+	margin-inline: 0;
+	padding: 0 var(--text-gutter) .75rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: var(--text-gutter);
+	scrollbar-width: thin;
+	scrollbar-color: var(--control) transparent;
 }
 
-/* Photos qui se suivent : même écart qu’à l’intérieur d’une grille */
-.prose > :is(picture, .grid-photos, .photo) + :is(picture, .grid-photos, .photo) {
-	margin-top: .5rem;
+.gallery > * {
+	flex: none;
+	scroll-snap-align: start;
 }
 
-@media (min-width: 50em) {
-	.grid-photos {
-		flex-direction: row;
-		justify-content: center;
-	}
+/* Hauteur fixe : la largeur découle du ratio (attributs width/height), sans décalage au chargement */
+.gallery img {
+	height: clamp(22rem, 45vw, 32rem);
+	margin: 0;
+}
 
-	.grid-photos > * {
-		min-width: 0;
-	}
+.gallery:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
 }
 
 /* ----------------------------------------------------------
@@ -642,6 +657,12 @@ body > footer p + p {
 
 	h1, h2, h3 {
 		break-after: avoid;
+	}
+
+	/* Sur papier, la galerie passe à la ligne au lieu de défiler */
+	.prose > .gallery {
+		flex-wrap: wrap;
+		overflow: visible;
 	}
 
 	picture,
